@@ -344,5 +344,199 @@
         }
       ]
     }
-  }
-]
+  },
+	{
+		"dns": {
+			"servers": [
+				{
+					"address": "localhost",
+					"domains": [
+						"geosite:private"
+					],
+					"finalQuery": true,
+					"skipFallback": true,
+					"tag": "domestic-dns"
+				},
+				{
+					"address": "localhost",
+					"domains": [
+						"domain:ir",
+						"geosite:category-ir"
+					],
+					"finalQuery": true,
+					"skipFallback": true,
+					"tag": "domestic-dns"
+				},
+				"https://8.8.8.8/dns-query"
+			],
+			"tag": "dns-module"
+		},
+		"inbounds": [
+			{
+				"listen": "127.0.0.1",
+				"port": 10808,
+				"protocol": "socks",
+				"settings": {
+					"auth": "noauth",
+					"udp": true
+				},
+				"sniffing": {
+					"destOverride": [
+						"http",
+						"tls",
+						"quic"
+					],
+					"enabled": true,
+					"routeOnly": true
+				},
+				"tag": "socks"
+			}
+		],
+		"outbounds": [
+			{
+				"protocol": "vless",
+				"settings": {
+					"address": "63.176.8.218",
+					"encryption": "mlkem768x25519plus.native.0rtt.HaCbf5WEedi34r-a9zK60rvNzwdzbMmH-jmZftacjFQ",
+					"flow": "xtls-rprx-vision",
+					"id": "f0ae293a-1fd4-ffff-8cff-81e793ac22bd",
+					"port": 443
+				},
+				"streamSettings": {
+					"network": "xhttp",
+					"security": "tls",
+					"tlsSettings": {
+						"allowInsecure": false,
+						"alpn": [
+							"h2",
+							"http/1.1"
+						],
+						"enableSessionResumption": true,
+						"fingerprint": "chrome",
+						"pinnedPeerCertSha256": "b5fcf79e5bb2688fc6f58ca243acff85538a7798b877e0e179b70156a8c5e9cf",
+						"serverName": "netlify.com"
+					},
+					"xhttpSettings": {
+						"extra": {
+							"xPaddingBytes": "15-20",
+							"xPaddingObfsMode": true,
+							"xPaddingPlacement": "header",
+							"xPaddingHeader": "Authorization",
+							"xPaddingMethod": "tokenish",
+							"sessionPlacement": "header",
+							"sessionKey": "X-Request-Id",
+							"seqPlacement": "header",
+							"seqKey": "X-Offset"
+						},
+						"host": "bokhary.netlify.app",
+						"mode": "packet-up",
+						"path": "/api/v1/realtime/messaging"
+					}
+				},
+				"tag": "proxy"
+			},
+			{
+				"protocol": "freedom",
+				"tag": "direct"
+			},
+			{
+				"protocol": "blackhole",
+				"tag": "block"
+			},
+			{
+				"protocol": "dns",
+				"settings": {
+					"userLevel": 12
+				},
+				"tag": "dns-out"
+			}
+		],
+		"policy": {
+			"levels": {
+				"0": {
+					"downlinkOnly": 0,
+					"uplinkOnly": 0
+				},
+				"12": {
+					"connIdle": 12,
+					"downlinkOnly": 0,
+					"uplinkOnly": 0
+				}
+			},
+			"system": {
+				"statsOutboundUplink": true,
+				"statsOutboundDownlink": true
+			}
+		},
+		"remarks": "🇨🇦* HostPapa TLS Netlify",
+		"routing": {
+			"domainStrategy": "IPOnDemand",
+			"rules": [
+				{
+					"inboundTag": [
+						"socks"
+					],
+					"outboundTag": "dns-out",
+					"port": "53",
+					"type": "field"
+				},
+				{
+					"inboundTag": [
+						"domestic-dns"
+					],
+					"outboundTag": "direct",
+					"type": "field"
+				},
+				{
+					"inboundTag": [
+						"dns-module"
+					],
+					"outboundTag": "proxy",
+					"type": "field"
+				},
+				{
+					"outboundTag": "direct",
+					"protocol": [
+						"bittorrent"
+					],
+					"type": "field"
+				},
+				{
+					"network": "udp",
+					"outboundTag": "block",
+					"port": "443",
+					"type": "field"
+				},
+				{
+					"domain": [
+						"geosite:category-ads-all"
+					],
+					"outboundTag": "block",
+					"type": "field"
+				},
+				{
+					"domain": [
+						"geosite:private"
+					],
+					"outboundTag": "direct",
+					"type": "field"
+				},
+				{
+					"domain": [
+						"domain:ir",
+						"geosite:category-ir"
+					],
+					"outboundTag": "direct",
+					"type": "field"
+				},
+				{
+					"ip": [
+						"geoip:ir"
+					],
+					"outboundTag": "direct",
+					"type": "field"
+				}
+			]
+		}
+	}
+	]
