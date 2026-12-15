@@ -461,7 +461,7 @@
     }
   },
   {
-    "remarks": "🇩🇪 [52a12] Masque+Argo",
+    "remarks": "🇩🇪 [52a12] Masque+Argo IPv6",
     "version": {
       "min": "26.10.21"
     },
@@ -535,7 +535,7 @@
         "tag": "proxy-masque",
         "protocol": "masque",
         "settings": {
-          "address": "162.159.199.95",
+          "address": "2606:4700:103::a29f:c499",
           "port": 443,
           "remoteDNS": [
             "1.1.1.1",
